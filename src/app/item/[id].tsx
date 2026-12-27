@@ -1,6 +1,6 @@
 import { useItems } from '@/context/ItemsContext';
 import { Link, router, Stack, useLocalSearchParams } from 'expo-router';
-import { Alert, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { Alert, Image, Linking, Pressable, Share, StyleSheet, Switch, Text, View } from 'react-native';
 export default function ItemScreen() {
 const { id } = useLocalSearchParams<{ id: string }>();
 const { items, toggleClaimed, removeItem } = useItems();
@@ -28,11 +28,28 @@ router.back();
 },
 ]);
 };
+const openMap = () => {
+Linking.openURL(
+`https://www.google.com/maps/search/?api=1&query=${item.latitude},${item.longitude}`,
+);
+};
+const shareItem = () => {
+Share.share({ message: `Found on campus: ${item.title} (${item.place})` });
+};
 return (
 <View style={styles.screen}>
 <Stack.Screen options={{ title: item.title }} />
+{item.photoUri && <Image source={{ uri: item.photoUri }} style={styles.photo} />}
 <Text style={styles.title}>{item.title}</Text>
 <Text style={styles.place}>📍 {item.place}</Text>
+{item.latitude !== undefined && (
+<Pressable onPress={openMap}>
+<Text style={styles.link}>Open the exact spot in Maps</Text>
+</Pressable>
+)}
+<Pressable onPress={shareItem}>
+<Text style={styles.link}>Share this item</Text>
+</Pressable>
 <View style={styles.row}>
 <Text style={styles.label}>Returned to its owner</Text>
 <Switch value={item.claimed} onValueChange={() => toggleClaimed(item.id)} />
@@ -82,5 +99,10 @@ fontWeight: '600',
 link: {
 color: '#2563eb',
 fontSize: 16,
+},
+photo: {
+width: '100%',
+height: 240,
+borderRadius: 12,
 },
 });

@@ -14,3 +14,6 @@ the camera gives the app direct access to the device so the user has to accept. 
 
 question 5
 the first number is the latitude and the second is the longitude
+
+question 6
+an item without a location has no latitude (undefined) and the link only shows if item.latitude !== undefined
