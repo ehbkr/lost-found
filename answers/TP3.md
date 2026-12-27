@@ -8,3 +8,6 @@ without the check it would save the empty list before the loading is finished, s
 
 question 3
 result.canceled is true (and assets is null) so the photo doesnt change
+
+question 4
+the camera gives the app direct access to the device so the user has to accept. the gallery picker is opened by the system and the app only gets the photo the user picked, not the whole gallery
