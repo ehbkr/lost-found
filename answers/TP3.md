@@ -11,3 +11,6 @@ result.canceled is true (and assets is null) so the photo doesnt change
 
 question 4
 the camera gives the app direct access to the device so the user has to accept. the gallery picker is opened by the system and the app only gets the photo the user picked, not the whole gallery
+
+question 5
+the first number is the latitude and the second is the longitude
