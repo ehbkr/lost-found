@@ -17,3 +17,18 @@ the first number is the latitude and the second is the longitude
 
 question 6
 an item without a location has no latitude (undefined) and the link only shows if item.latitude !== undefined
+
+question 7
+it shows an alert "Location access was refused." and nothing else happens. these lines handle it:
+if (status !== 'granted') {
+Alert.alert('Location access was refused.');
+return;
+}
+
+final questions
+1.
+npx expo install picks the version that works with our expo sdk, npm install takes the latest one
+2.
+because the camera and the location are private, so the user decides if the app can use them
+3.
+save the items on the phone and use them without internet, and open the camera or the share sheet directly from the app
